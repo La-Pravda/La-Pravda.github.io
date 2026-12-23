@@ -1,0 +1,119 @@
+[
+  {
+    "giornata": 1,
+    "dataEdizione": "2026-09-15",
+    "dataPubblicazioneWeb": null,
+    "titolo": "L’abominio del Vate(r)",
+    "anteprima": null,
+    "url": "./edizioni/g1/",
+    "online": false
+  },
+  {
+    "giornata": 2,
+    "dataEdizione": "2026-09-21",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Il potere ha due padroni",
+    "anteprima": null,
+    "url": "./edizioni/g2/",
+    "online": false
+  },
+  {
+    "giornata": 3,
+    "dataEdizione": "2026-10-13",
+    "dataPubblicazioneWeb": null,
+    "titolo": "La pace di Geubbels",
+    "anteprima": null,
+    "url": "./edizioni/g3/",
+    "online": false
+  },
+  {
+    "giornata": 4,
+    "dataEdizione": "2026-10-20",
+    "dataPubblicazioneWeb": null,
+    "titolo": "La disgrazia è schierata da tutti",
+    "anteprima": null,
+    "url": "./edizioni/g4/",
+    "online": false
+  },
+  {
+    "giornata": 5,
+    "dataEdizione": "2026-10-26",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Il potere non pareggia",
+    "anteprima": null,
+    "url": "./edizioni/g5/",
+    "online": false
+  },
+  {
+    "giornata": 6,
+    "dataEdizione": "2026-10-30",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Il degrado riconquista Pyongyang",
+    "anteprima": null,
+    "url": "./edizioni/g6/",
+    "online": false
+  },
+  {
+    "giornata": 7,
+    "dataEdizione": "2026-11-03",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Sassuolo e Fiorentina si sparano, muore Angelo",
+    "anteprima": null,
+    "url": "./edizioni/g7/",
+    "online": false
+  },
+  {
+    "giornata": 8,
+    "dataEdizione": "2026-11-10",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Daffara è del popolo",
+    "anteprima": null,
+    "url": "./edizioni/g8/",
+    "online": false
+  },
+  {
+    "giornata": 9,
+    "dataEdizione": "2026-11-24",
+    "dataPubblicazioneWeb": null,
+    "titolo": "La Direzione aveva venduto il morto",
+    "anteprima": null,
+    "url": "./edizioni/g9/",
+    "online": false
+  },
+  {
+    "giornata": 10,
+    "dataEdizione": "2026-12-01",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Cinque. E avevi pure messo Malen.",
+    "anteprima": null,
+    "url": "./edizioni/g10/",
+    "online": false
+  },
+  {
+    "giornata": 11,
+    "dataEdizione": "2026-12-08",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Oyono abbatte il capolista",
+    "anteprima": null,
+    "url": "./edizioni/g11/",
+    "online": false
+  },
+  {
+    "giornata": 12,
+    "dataEdizione": "2026-12-15",
+    "dataPubblicazioneWeb": null,
+    "titolo": "Quattro gol e ancora secondi",
+    "anteprima": null,
+    "url": "./edizioni/g12/",
+    "online": false
+  },
+  {
+    "giornata": 13,
+    "dataEdizione": "2026-12-21",
+    "dataPubblicazioneWeb": null,
+    "titolo": "О присвоении западного рождества",
+    "anteprima": "./assets/copertine/g13.webp",
+    "url": "./edizioni/g13/",
+    "online": true
+  }
+]
