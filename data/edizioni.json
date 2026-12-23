@@ -87,7 +87,7 @@
     "titolo": "Cinque. E avevi pure messo Malen.",
     "anteprima": null,
     "url": "./edizioni/g10/",
-    "online": false
+    "online": true
   },
   {
     "giornata": 11,
@@ -96,7 +96,7 @@
     "titolo": "Oyono abbatte il capolista",
     "anteprima": null,
     "url": "./edizioni/g11/",
-    "online": false
+    "online": true
   },
   {
     "giornata": 12,
@@ -105,7 +105,7 @@
     "titolo": "Quattro gol e ancora secondi",
     "anteprima": null,
     "url": "./edizioni/g12/",
-    "online": false
+    "online": true
   },
   {
     "giornata": 13,
