@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA PRAVDA PISTACOPPI — Digital Edition</title>
+<style>
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: #d8cdb4;
+    font-family: -apple-system, 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+    color: #17140f;
+  }
+  .screen { max-width: 460px; margin: 0 auto; background: #f1e9d8; box-shadow: 0 0 40px rgba(0,0,0,0.25); min-height: 100vh; }
+
+  /* ===== sticky app bar ===== */
+  .appbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #8c1620;
+    color: #f4e9d4;
+    padding: 11px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .appbar .live { display:flex; align-items:center; gap:5px; }
+  .appbar .live .blip { width:6px;height:6px;border-radius:50%; background:#ff5b5b; box-shadow:0 0 0 2px rgba(255,91,91,0.35); }
+
+  /* ===== masthead ===== */
+  .masthead {
+    text-align: center;
+    padding: 26px 20px 18px 20px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(140,22,32,0.05), transparent 40%),
+      #f4ecdc;
+    border-bottom: 6px solid #17140f;
+  }
+  .masthead .eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: #6b6355; margin-bottom: 10px;
+  }
+  .masthead .stars-row { color:#8c1620; letter-spacing:6px; font-size:11px; margin-bottom:8px; }
+  .masthead h1 {
+    margin: 0;
+    font-family: 'Georgia', 'Liberation Serif', serif;
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 0.92;
+    color: #8c1620;
+    text-shadow: 0.6px 0 0 #8c1620, -0.6px 0 0 #8c1620, 0 0.6px 0 #8c1620;
+    text-transform: uppercase;
+    letter-spacing: -0.8px;
+  }
+  .masthead .motto {
+    margin: 14px 10px 0 10px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #3a352c;
+    line-height: 1.45;
+  }
+  .masthead .date-chip {
+    display: inline-block; margin-top: 14px;
+    background: #17140f; color: #f4e9d4;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 3px;
+  }
+
+  .section-label {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 1.6px;
+    text-transform: uppercase; color: #8c1620;
+    padding: 22px 18px 10px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after { content:""; flex:1; height:1px; background:#c9bc9d; }
+
+  /* ===== teaser cards ===== */
+  .teaser-scroll { padding: 0 16px; display: flex; flex-direction: column; gap: 9px; }
+  .teaser-card {
+    background: #fffdf7; border-radius: 4px; padding: 13px 15px;
+    border-left: 4px solid #8c1620;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .teaser-card .t-title {
+    font-size: 12.5px; font-weight: 800; color: #8c1620;
+    text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.3px;
+  }
+  .teaser-card .t-body { font-size: 13.3px; line-height: 1.46; color: #262421; }
+
+  /* ===== vignetta panel ===== */
+  .cartoon-panel {
+    margin: 18px 16px 6px 16px;
+    background: #f7f1de;
+    border: 3px solid #17140f;
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 rgba(23,20,15,0.18);
+    padding: 3px;
+  }
+  .cartoon-inner { border: 1px solid #17140f; padding: 6px 6px 0 6px; }
+  .cartoon-inner svg { display: block; width: 100%; height: auto; }
+  .cartoon-credit {
+    display:flex; justify-content: space-between; align-items:baseline;
+    font-size: 9.5px; color: #6b6355; padding: 7px 4px 8px 4px;
+    font-style: italic; border-top: 1px dashed #c9bc9d; margin-top: 6px;
+  }
+  .cartoon-credit b { color:#8c1620; font-style: normal; font-weight:800; text-transform: uppercase; font-size: 9px; letter-spacing: 0.4px;}
+
+  /* ===== article card ===== */
+  .article-card { margin: 14px 16px 4px 16px; }
+  .headline {
+    font-family:'Georgia','Liberation Serif',serif;
+    font-size: 23px; font-weight: 900; line-height: 1.14;
+    margin: 0 0 8px 0; color: #17140f;
+  }
+  .subdeck {
+    font-size: 13px; font-style: italic; color: #8c1620; font-weight: 700;
+    margin-bottom: 14px; padding-bottom: 12px; border-bottom: 2px solid #17140f;
+  }
+  .article-card p { font-size: 14.8px; line-height: 1.62; margin: 0 0 13px 0; color: #201e19; text-align: left; }
+  .article-card p:first-of-type::first-letter {
+    font-family: 'Georgia', serif; font-weight: 900;
+    font-size: 50px; float: left; line-height: 0.78; padding: 5px 7px 0 0; color: #8c1620;
+  }
+  .byline { font-size: 11.5px; color: #6b6355; font-style: italic; text-align: right; margin-top: 6px; }
+
+  /* ===== results ===== */
+  .results-wrap { padding: 0 16px; display: flex; flex-direction: column; gap: 8px; }
+  .match-card {
+    background: #fffdf7; border-radius: 4px; padding: 12px 14px;
+    border: 1px solid #e4d9bf;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .match-card .teams { font-size: 12.8px; font-weight: 700; line-height: 1.5; flex: 1; padding-right: 10px; }
+  .match-card .teams .vs { color: #9a9382; font-weight: 400; font-size: 10.5px; }
+  .match-card .score-badge {
+    background: #17140f; color: #f4e9d4; font-weight: 800; font-size: 14px;
+    border-radius: 3px; padding: 5px 11px; text-align: center; white-space: nowrap;
+  }
+  .match-card.hi .score-badge { background:#8c1620; }
+  .match-card .pts-sub { font-size: 9px; color: #9a9382; font-weight: 700; text-align: center; margin-top: 3px; }
+
+  /* ===== standings ===== */
+  .standings-wrap { padding: 0 16px; display: flex; flex-direction: column; gap: 7px; }
+  .team-card {
+    background: #fffdf7; border-radius: 4px; padding: 12px 14px;
+    border: 1px solid #e4d9bf;
+    display: flex; gap: 12px; align-items: flex-start;
+    border-left: 4px solid #b7ab8a;
+  }
+  .team-card.zone-top { border-left-color: #8c1620; }
+  .team-card.zone-bottom { border-left-color: #4c4a43; background:#efe6d1; }
+  .team-card .rank {
+    flex: 0 0 24px; height: 24px; border-radius: 50%;
+    background: #17140f; color: #f4e9d4; font-size: 11.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .team-card.zone-top .rank { background: #8c1620; }
+  .team-card .team-body { flex: 1; }
+  .team-card .team-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .team-card .team-name { font-size: 13.6px; font-weight: 800; }
+  .team-card .stats { font-size: 10.3px; color: #6b6355; font-weight: 700; white-space: nowrap; }
+  .team-card .comment { font-size: 11.6px; font-style: italic; color: #4c4a43; line-height: 1.42; margin-top: 4px; }
+
+  /* ===== rubriche ===== */
+  .rubrica-card {
+    margin: 0 16px 12px 16px;
+    background: #fffdf7; border: 1px solid #e4d9bf; border-radius: 4px; padding: 16px 17px;
+  }
+  .rubrica-card .kicker {
+    display:inline-block; background:#17140f; color:#f4e9d4; font-size:9px; font-weight:800;
+    letter-spacing:0.6px; text-transform:uppercase; padding:3px 8px; border-radius:2px; margin-bottom:8px;
+  }
+  .rubrica-card h3 {
+    font-family: 'Georgia', serif;
+    font-size: 16px; font-weight: 900; color: #17140f;
+    margin: 0 0 9px 0; line-height: 1.22;
+  }
+  .rubrica-card p { font-size: 13.8px; line-height: 1.52; margin: 0; color: #262421; }
+
+  .footer {
+    text-align: center; padding: 22px 20px 30px 20px;
+    font-size: 10px; color: #6b6355; letter-spacing: 0.4px; text-transform: uppercase;
+    line-height: 1.7;
+  }
+  .footer .stars { color: #8c1620; letter-spacing: 5px; display:block; margin-bottom: 8px; font-size: 12px;}
+  hr.sep { border: none; border-top: 1px solid #c9bc9d; margin: 6px 20px 0 20px; }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <div class="appbar">
+    <span>La Pravda &middot; Digital Edition</span>
+    <span class="live"><span class="blip"></span>Live</span>
+  </div>
+
+  <div class="masthead">
+    <div class="eyebrow">Organo Ufficiale del Comitato Centrale Pistacoppi</div>
+    <div class="stars-row">&#9733; &#9733; &#9733;</div>
+    <h1>La Pravda<br>Pistacoppi</h1>
+    <div class="motto">&laquo;Il pallone &egrave; tondo, il fantacalcio &egrave; una truffa e l&rsquo;Editore resta un minus habens.&raquo;</div>
+    <div class="date-chip">Martedi 15 Settembre 2026 &middot; Giornata 1</div>
+  </div>
+
+  <div class="section-label">In evidenza</div>
+  <div class="teaser-scroll">
+    <div class="teaser-card">
+      <div class="t-title">Abominio a Torpignattara</div>
+      <div class="t-body">L'Ardita di Gaetano travolge 6-3 il Professore Metternich in un'orgia di gol fortunosi che offende le leggi elementari della fisica e della dignit&agrave; umana.</div>
+    </div>
+    <div class="teaser-card">
+      <div class="t-title">Massacro del Dopolavoro</div>
+      <div class="t-body">Il regime sovietico di Giamba pialla per 6-1 il reparto ortopedico di Andreino Rovereto, spedito in riabilitazione coatta prima ancora della seconda giornata.</div>
+    </div>
+    <div class="teaser-card">
+      <div class="t-title">Disagio Totale a Siviglia</div>
+      <div class="t-body">Fran Spagna crolla 0-2 sotto i colpi di Atletico Ernia e si reclude in terapia intensiva emotiva rifiutando di mangiare a Milano.</div>
+    </div>
+  </div>
+
+  <div class="cartoon-panel">
+    <div class="cartoon-inner">
+<svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#17140f" stroke-width="0.7" opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch2" width="5" height="5" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#17140f" stroke-width="0.6" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="520" height="400" fill="#f7f1de"/>
+
+  <!-- office wall backdrop -->
+  <rect x="0" y="0" width="520" height="300" fill="#efe6cf"/>
+  <rect x="20" y="30" width="60" height="80" fill="#e6dabd" stroke="#c9bc9d" stroke-width="1.5"/>
+  <circle cx="50" cy="60" r="16" fill="none" stroke="#8c1620" stroke-width="2"/>
+  <path d="M50,50 l4,10 l10,0 l-8,7 l3,10 l-9,-6 l-9,6 l3,-10 l-8,-7 l10,0 z" fill="#8c1620" opacity="0.85"/>
+  <text x="50" y="100" text-anchor="middle" font-family="Georgia" font-size="7" fill="#7a7362" font-style="italic">Comitato Centrale</text>
+  <!-- hanging lamp -->
+  <line x1="120" y1="0" x2="120" y2="26" stroke="#17140f" stroke-width="1.4"/>
+  <path d="M105,26 L135,26 L128,42 L112,42 Z" fill="#e6dabd" stroke="#17140f" stroke-width="1.6"/>
+  <path d="M112,42 L128,42 L148,80 L92,80 Z" fill="#fdf6df" opacity="0.45"/>
+
+  <!-- floor / moquette -->
+  <rect x="0" y="300" width="520" height="100" fill="#c7a98a"/>
+  <rect x="0" y="300" width="520" height="100" fill="url(#hatch)"/>
+  <ellipse cx="150" cy="345" rx="70" ry="14" fill="#8a6b4d" opacity="0.35"/>
+  <ellipse cx="330" cy="360" rx="90" ry="12" fill="#8a6b4d" opacity="0.3"/>
+  <line x1="0" y1="303" x2="520" y2="303" stroke="#17140f" stroke-width="2"/>
+
+  <!-- ========== VAN ========== -->
+  <g>
+    <!-- shadow under van -->
+    <ellipse cx="380" cy="335" rx="150" ry="14" fill="#17140f" opacity="0.18"/>
+
+    <!-- rear open doors with basil + captives -->
+    <g>
+      <!-- door left flap -->
+      <path d="M300,150 L300,300 L330,300 L342,158 Z" fill="#b7a37f" stroke="#17140f" stroke-width="2.4"/>
+      <rect x="300" y="150" width="30" height="150" fill="url(#hatch2)" opacity="0.4"/>
+      <!-- interior cavity -->
+      <rect x="330" y="160" width="100" height="140" fill="#efe6cf" stroke="#17140f" stroke-width="2"/>
+      <!-- basil bunches stacked -->
+      <g>
+        <ellipse cx="350" cy="195" rx="18" ry="12" fill="#5c7a3e" stroke="#17140f" stroke-width="1.2"/>
+        <ellipse cx="372" cy="188" rx="18" ry="12" fill="#6a8a48" stroke="#17140f" stroke-width="1.2"/>
+        <ellipse cx="396" cy="196" rx="18" ry="12" fill="#557237" stroke="#17140f" stroke-width="1.2"/>
+        <ellipse cx="360" cy="210" rx="17" ry="11" fill="#6a8a48" stroke="#17140f" stroke-width="1.2"/>
+        <ellipse cx="384" cy="212" rx="17" ry="11" fill="#5c7a3e" stroke="#17140f" stroke-width="1.2"/>
+        <ellipse cx="408" cy="208" rx="15" ry="10" fill="#6a8a48" stroke="#17140f" stroke-width="1.2"/>
+        <path d="M340,192 q3,-8 8,-2" stroke="#3d5527" stroke-width="1" fill="none"/>
+        <path d="M380,182 q3,-8 8,-2" stroke="#3d5527" stroke-width="1" fill="none"/>
+      </g>
+      <!-- frost gas canister -->
+      <rect x="352" y="235" width="26" height="55" rx="4" fill="#9fb7c4" stroke="#17140f" stroke-width="2"/>
+      <line x1="352" y1="246" x2="378" y2="246" stroke="#e8f3f7" stroke-width="2"/>
+      <line x1="352" y1="256" x2="378" y2="256" stroke="#e8f3f7" stroke-width="2"/>
+      <line x1="352" y1="266" x2="378" y2="266" stroke="#e8f3f7" stroke-width="2"/>
+      <circle cx="365" cy="233" r="5" fill="#7d95a2" stroke="#17140f" stroke-width="1.4"/>
+      <path d="M358,224 l3,-6 M365,222 l0,-7 M372,224 l-3,-6" stroke="#c7dde6" stroke-width="1.2"/>
+
+      <!-- captive 1 -->
+      <g stroke="#17140f" stroke-width="1.8" fill="none">
+        <circle cx="392" cy="252" r="11" fill="#e9cfa8"/>
+        <path d="M385,256 q7,7 14,0" />
+        <path d="M386,247 q3,-3 6,0" fill="none"/>
+        <path d="M398,247 q3,-3 6,0" fill="none"/>
+        <path d="M389,258 l-1.5,5 M395,259 l1,5" stroke="#6f9bb5"/>
+      </g>
+      <path d="M383,262 Q392,272 401,262" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+      <text x="392" y="272" text-anchor="middle" font-size="6" fill="#6b4a2f" font-family="Georgia" font-style="italic"></text>
+
+      <!-- captive 2 -->
+      <g stroke="#17140f" stroke-width="1.8" fill="none">
+        <circle cx="412" cy="256" r="11" fill="#e9cfa8"/>
+        <path d="M405,260 q7,7 14,0" />
+        <path d="M406,251 q3,-3 6,0" fill="none"/>
+        <path d="M418,251 q3,-3 6,0" fill="none"/>
+        <path d="M409,262 l-1.5,5 M415,263 l1,5" stroke="#6f9bb5"/>
+      </g>
+      <path d="M403,266 Q412,276 421,266" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+
+      <!-- rope wrap -->
+      <path d="M355,255 Q392,268 430,258" stroke="#7a5a34" stroke-width="2.4" fill="none" stroke-dasharray="2,2"/>
+
+      <!-- door right flap -->
+      <path d="M430,160 L430,300 L460,300 L452,168 Z" fill="#b7a37f" stroke="#17140f" stroke-width="2.4"/>
+      <rect x="430" y="160" width="30" height="140" fill="url(#hatch2)" opacity="0.4"/>
+    </g>
+
+    <!-- van cab/body -->
+    <g stroke="#17140f" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M170,300 L170,205 L215,175 L300,175 L300,300 Z" fill="#c7b790"/>
+      <path d="M170,205 L215,175 L215,300 L170,300 Z" fill="#b7a37f"/>
+      <!-- windshield -->
+      <path d="M180,205 L214,182 L214,225 L180,232 Z" fill="#d8ecef" opacity="0.9"/>
+      <!-- rust patches -->
+      <ellipse cx="195" cy="270" rx="12" ry="7" fill="#8a5a34" opacity="0.55" stroke="none"/>
+      <ellipse cx="255" cy="290" rx="16" ry="6" fill="#8a5a34" opacity="0.45" stroke="none"/>
+      <ellipse cx="280" cy="200" rx="9" ry="5" fill="#8a5a34" opacity="0.4" stroke="none"/>
+      <!-- hazard stripes on cab door -->
+      <line x1="222" y1="290" x2="236" y2="270" stroke="#8c1620" stroke-width="4"/>
+      <line x1="236" y1="290" x2="250" y2="270" stroke="#8c1620" stroke-width="4"/>
+      <line x1="250" y1="290" x2="264" y2="270" stroke="#8c1620" stroke-width="4"/>
+      <!-- headlight -->
+      <circle cx="178" cy="245" r="7" fill="#f4e9d4" stroke="#17140f" stroke-width="1.6"/>
+    </g>
+    <!-- roof siren -->
+    <rect x="225" y="167" width="16" height="8" rx="2" fill="#8c1620" stroke="#17140f" stroke-width="1.4"/>
+
+    <!-- plate -->
+    <rect x="224" y="296" width="30" height="12" rx="1.5" fill="#eef0e2" stroke="#17140f" stroke-width="1.4"/>
+    <text x="239" y="305" text-anchor="middle" font-family="Liberation Sans" font-size="7" font-weight="bold" fill="#17140f">BG 1719</text>
+
+    <!-- exhaust smoke -->
+    <path d="M460,296 q14,-8 24,-2 q10,5 2,13 q14,-3 18,7" stroke="#6b655a" stroke-width="2" fill="none" opacity="0.7"/>
+
+    <!-- wheels -->
+    <circle cx="205" cy="303" r="17" fill="#17140f"/><circle cx="205" cy="303" r="7" fill="#c7b790"/>
+    <circle cx="272" cy="303" r="17" fill="#17140f"/><circle cx="272" cy="303" r="7" fill="#c7b790"/>
+    <circle cx="405" cy="303" r="17" fill="#17140f"/><circle cx="405" cy="303" r="7" fill="#c7b790"/>
+  </g>
+
+  <!-- ========== VATE(R) + COMMISSARI ========== -->
+  <g>
+    <!-- shadow -->
+    <ellipse cx="120" cy="332" rx="95" ry="12" fill="#17140f" opacity="0.16"/>
+
+    <!-- motion lines -->
+    <path d="M35,205 q-10,-4 -14,-14" stroke="#17140f" stroke-width="1.4" fill="none"/>
+    <path d="M48,198 q-10,-4 -14,-16" stroke="#17140f" stroke-width="1.4" fill="none"/>
+
+    <!-- commissar 1 (pulling front) -->
+    <g stroke="#17140f" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M18,230 Q10,270 20,320 L52,320 Q60,270 50,230 Z" fill="#7d8a7a"/>
+      <rect x="46" y="248" width="10" height="26" fill="#6d7a6a"/>
+      <circle cx="34" cy="215" r="14" fill="#e9cfa8"/>
+      <path d="M18,213 Q20,193 34,190 Q48,193 50,213 Q42,207 34,207 Q26,207 18,213 Z" fill="#4a4842" stroke="#17140f" stroke-width="1.8"/>
+      <ellipse cx="34" cy="196" rx="4.2" ry="4.2" fill="#8c1620"/>
+      <path d="M29,214 q2.5,-2 5,0 M36,214 q2.5,-2 5,0" fill="none" stroke-width="1.8"/>
+      <path d="M28,224 q6,3 12,0" fill="none" stroke-width="1.8"/>
+      <path d="M14,242 Q0,255 6,270" fill="none" stroke-width="2.4"/>
+      <path d="M16,270 L4,292" stroke-width="2.4"/>
+      <path d="M36,270 L48,292" stroke-width="2.4"/>
+      <rect x="0" y="288" width="14" height="9" rx="2" fill="#3c3a34"/>
+      <rect x="40" y="288" width="14" height="9" rx="2" fill="#3c3a34"/>
+    </g>
+
+    <!-- Vate(r) figure (center, dragged) -->
+    <g stroke="#17140f" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M75,235 Q64,278 78,318 L118,318 Q128,278 112,235 Z" fill="#8a6a45"/>
+      <path d="M84,240 L92,300" stroke="#5c4426" stroke-width="1.6"/>
+      <circle cx="95" cy="216" r="16" fill="#e9cfa8"/>
+      <path d="M84,210 Q95,202 106,210" fill="none" stroke-width="1.8"/>
+      <path d="M87,214 q3,3 6,0 M100,214 q3,3 6,0" fill="none" stroke-width="1.8"/>
+      <ellipse cx="95" cy="228" rx="7" ry="4" fill="#3c2e1c"/>
+      <path d="M78,206 l-3,-8 M112,206 l3,-8 M95,200 l0,-9" stroke-width="1.4"/>
+      <circle cx="89" cy="219" r="2" fill="#17140f" stroke="none"/>
+      <circle cx="101" cy="219" r="2" fill="#17140f" stroke="none"/>
+      <!-- arm raised with pen -->
+      <path d="M112,248 Q140,235 150,215" fill="none" stroke-width="4"/>
+      <line x1="150" y1="215" x2="166" y2="198" stroke="#17140f" stroke-width="2.6"/>
+      <circle cx="166" cy="198" r="2" fill="#17140f"/>
+      <rect x="160" y="184" width="20" height="13" fill="#ffffff" stroke="#17140f" stroke-width="1.6" transform="rotate(18 170 190)"/>
+      <line x1="163" y1="189" x2="176" y2="187" stroke="#b7ab8a" stroke-width="1" transform="rotate(18 170 190)"/>
+      <line x1="163" y1="193" x2="176" y2="191" stroke="#b7ab8a" stroke-width="1" transform="rotate(18 170 190)"/>
+      <!-- other arm pulled back -->
+      <path d="M78,250 Q55,255 44,268" fill="none" stroke-width="4"/>
+      <!-- legs mid stride -->
+      <path d="M84,312 L70,340" stroke-width="4"/>
+      <path d="M108,312 L120,338" stroke-width="4"/>
+      <ellipse cx="66" cy="343" rx="9" ry="5" fill="#3c3a34"/>
+      <ellipse cx="126" cy="335" rx="9" ry="5" fill="#3c3a34" transform="rotate(-20 126 335)"/>
+      <!-- flying shoe -->
+      <ellipse cx="150" cy="330" rx="8" ry="4" fill="#3c3a34" transform="rotate(35 150 330)"/>
+      <!-- sweat + shock lines -->
+      <path d="M108,205 q4,-2 5,3" fill="none" stroke-width="1.4"/>
+      <path d="M118,238 l6,-3 M120,246 l7,0" stroke-width="1.6"/>
+    </g>
+
+    <!-- commissar 2 (pushing from behind) -->
+    <g stroke="#17140f" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M138,222 Q128,264 140,316 L174,316 Q184,264 172,222 Z" fill="#7d8a7a"/>
+      <rect x="168" y="240" width="10" height="26" fill="#6d7a6a"/>
+      <circle cx="155" cy="207" r="14" fill="#e9cfa8"/>
+      <path d="M141,205 Q143,185 155,182 Q167,185 169,205 Q161,199 155,199 Q149,199 141,205 Z" fill="#4a4842" stroke="#17140f" stroke-width="1.8"/>
+      <ellipse cx="155" cy="188" rx="4.2" ry="4.2" fill="#8c1620"/>
+      <path d="M150,206 q2.5,-2 5,0 M157,206 q2.5,-2 5,0" fill="none" stroke-width="1.8"/>
+      <path d="M149,216 q6,3 12,0" fill="none" stroke-width="1.8"/>
+      <path d="M132,236 Q112,244 105,255" fill="none" stroke-width="4"/>
+      <path d="M138,262 L128,288" stroke-width="2.4"/>
+      <path d="M158,262 L170,288" stroke-width="2.4"/>
+      <rect x="120" y="286" width="14" height="9" rx="2" fill="#3c3a34"/>
+      <rect x="164" y="286" width="14" height="9" rx="2" fill="#3c3a34"/>
+    </g>
+  </g>
+
+  <!-- ========== WAX SEAL STAMP ========== -->
+  <g transform="translate(452,60) rotate(-12)">
+    <circle r="40" fill="#f7f1de" stroke="#8c1620" stroke-width="3"/>
+    <circle r="33" fill="none" stroke="#8c1620" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="Liberation Sans" font-size="10.5" font-weight="800" fill="#8c1620">DISAGIO</text>
+    <text x="0" y="6" text-anchor="middle" font-family="Liberation Sans" font-size="10.5" font-weight="800" fill="#8c1620">TOTALE</text>
+    <text x="0" y="20" text-anchor="middle" font-family="Liberation Sans" font-size="6" fill="#8c1620">C.C. PISTACOPPI</text>
+    <path d="M-30,30 Q0,50 30,30" stroke="#8c1620" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M452,100 L440,150 L452,142 L464,150 Z" fill="#8c1620" opacity="0.9"/>
+
+  <!-- steam breath cold -->
+  <path d="M35,178 q4,-9 -1,-18" stroke="#17140f" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <path d="M47,175 q4,-9 -1,-18" stroke="#17140f" stroke-width="1.2" fill="none" opacity="0.6"/>
+
+  <!-- outer frame -->
+  <rect x="1.5" y="1.5" width="517" height="397" fill="none" stroke="#17140f" stroke-width="3"/>
+</svg>
+    </div>
+    <div class="cartoon-credit"><span><b>Vignetta del giorno</b><br>Deportazione coatta del Vate(r) verso il Dopolavoro Pyongyang, tra basilico sequestrato e moquette requisita.</span></div>
+  </div>
+
+  <div class="article-card">
+    <div class="headline">L'abominio del Vate(r): l'Ardita Torpignattara dilania il Professore in un delirio di pura fortuna</div>
+    <div class="subdeck">Ardita Torpignattara 6 &ndash; 3 Metternich</div>
+    <p>Questa &egrave; la spietata sentenza sputata dal tabellino di un match che ha trasformato il rettangolo verde in una carneficina grottesca, sancendo la caduta rovinosa del &laquo;Professore&raquo; Claudio Sopranzetti di fronte all'accoppaglia sgangherata messa in campo dal nostro abominevole &laquo;Presunto Editore&raquo; Gaetano, un uomo la cui incompetenza calcistica &egrave; superata soltanto dalla sua palese avarizia nel pagare la carta per la rotativa.</p>
+    <p>Il campo ha mostrato uno spettacolo abietto, fatto di rimpalli indecenti, papere difensive al limite dell'inchiesta penale e gol segnati per pura carambola quantistica. L'Ardita ha trovato sei reti non per un lucido disegno tattico &mdash; dato che il Vate(r) confonde ancora il 4-3-3 con il prefisso telefonico di Viterbo &mdash; ma per la totale contrazione spastica della retroguardia di Metternich. Tra difensori mummificati intenti a vagare come ectoplasmi senz'anima e un portiere trasformato in uno spaventapasseri di saggina, la compagine romana ha infilzato per sei volte un avversario imbambolato e incapace di infilare tre passaggi consecutivi.</p>
+    <p>Dalle intercettazioni e dai dati estrapolati dalla chat WhatsApp di Lega, &egrave; emerso con chiarezza il definitivo crollo psicologico dei protagonisti. Mentre il Professore Claudio, sopraffatto dai nervi, minacciava di ritirarsi in un monastero benedettino per ripassare la diplomazia di fine Ottocento, in chat volavano i deliri coatti dell'Editore Gaetano, incapace persino di comporre frasi di senso compiuto per celebrare una vittoria arrivata unicamente grazie a una congiunzione astrale irripetibile. La realt&agrave; dei fatti parla di una squadra vincitrice il cui allenatore meriterebbe il sequestro cautelare del brevetto e la deportazione immediata nei cantieri della periferia est.</p>
+    <p>I contabili della burocrazia fantacalcistica indicano un punteggio marginale di (93.5 a 77.0) a favore di Torpignattara, un dato numerico freddo su cui gli sconfitti tenteranno vanamente di aggrapparsi per mascherare l'umiliazione. Ridicolo e patetico piangere sui decimali o sulle valutazioni della stampa quotidiana quando in campo si sono incassati sei gol come una squadra di terza categoria dilettanti capitanata da un geometra in pensione.</p>
+    <p>Le prospettive per Metternich profumano di catrame e zolfo: la strada verso la salvezza si preannuncia un calvario cosparso di spine e ritiri punitivi nelle paludi pontine. Per il Presunto Editore Gaetano, invece, il futuro riserva soltanto l'inevitabile ridimensionamento: la fortuna cieca che lo ha baciato oggi svanir&agrave; al primo soffio di vento, lasciandolo nudo e deriso al centro della piazza di Torpignattara. (E se l'Editore non mi aumenta il budget per il caff&egrave; entro domani sera, la settimana prossima pubblico i suoi messaggi vocali notturni in cui piange per la formazione).</p>
+    <div class="byline">&mdash; Unit&agrave; Mobile del Comitato Centrale</div>
+  </div>
+
+  <div class="section-label">Risultati della giornata</div>
+  <div class="results-wrap">
+    <div class="match-card hi"><div class="teams">Ardita Torpignattara <span class="vs">vs</span> Metternich</div><div><div class="score-badge">6-3</div><div class="pts-sub">93,5&ndash;77,0</div></div></div>
+    <div class="match-card hi"><div class="teams">Dopolavoro Pyongyang <span class="vs">vs</span> Ve Krukkio</div><div><div class="score-badge">6-1</div><div class="pts-sub">92,5&ndash;67,0</div></div></div>
+    <div class="match-card"><div class="teams">Cacao Degradacao <span class="vs">vs</span> Coppacabana</div><div><div class="score-badge">0-4</div><div class="pts-sub">64,5&ndash;84,5</div></div></div>
+    <div class="match-card"><div class="teams">Armada Magerada 1983 <span class="vs">vs</span> Pornorockets</div><div><div class="score-badge">1-3</div><div class="pts-sub">66,0&ndash;79,5</div></div></div>
+    <div class="match-card"><div class="teams">Spagna toros coca y putas <span class="vs">vs</span> Ernia</div><div><div class="score-badge">0-2</div><div class="pts-sub">59,0&ndash;72,5</div></div></div>
+    <div class="match-card"><div class="teams">Sibilla 2015 <span class="vs">vs</span> Atletico Una Volta</div><div><div class="score-badge">0-0</div><div class="pts-sub">60,0&ndash;60,5</div></div></div>
+  </div>
+
+  <div class="section-label">Classifica generale</div>
+  <div class="standings-wrap">
+    <div class="team-card zone-top"><div class="rank">1</div><div class="team-body"><div class="team-name-row"><div class="team-name">Ardita Torpignattara</div><div class="stats">PT 3 &middot; GF 6 &middot; GS 3</div></div><div class="comment">Primato grottesco guidato da un Presunto Editore privo di qualsivoglia intelletto tattico.</div></div></div>
+    <div class="team-card zone-top"><div class="rank">2</div><div class="team-body"><div class="team-name-row"><div class="team-name">Dopolavoro Pyongyang</div><div class="stats">PT 3 &middot; GF 6 &middot; GS 1</div></div><div class="comment">Giamba applica la dottrina del Gulag e pialla le macerie di Rovereto senza piet&agrave;.</div></div></div>
+    <div class="team-card zone-top"><div class="rank">3</div><div class="team-body"><div class="team-name-row"><div class="team-name">Sociedade Anonima Coppacabana</div><div class="stats">PT 3 &middot; GF 4 &middot; GS 0</div></div><div class="comment">Coppolao balla la samba sul cadavere mummificato e muto di Cacao Degradacao.</div></div></div>
+    <div class="team-card"><div class="rank">4</div><div class="team-body"><div class="team-name-row"><div class="team-name">Pornorockets FC</div><div class="stats">PT 3 &middot; GF 3 &middot; GS 1</div></div><div class="comment">Davide Macerata recita sonetti erotici mentre spiana la macumba di Stefano Chiara.</div></div></div>
+    <div class="team-card"><div class="rank">5</div><div class="team-body"><div class="team-name-row"><div class="team-name">Atletico Ernia</div><div class="stats">PT 3 &middot; GF 2 &middot; GS 0</div></div><div class="comment">La geriatria di Batt&ograve; Senior si impone sul delirio psichiatrico di Fran Spagna.</div></div></div>
+    <div class="team-card"><div class="rank">6</div><div class="team-body"><div class="team-name-row"><div class="team-name">Atletico Una Volta</div><div class="stats">PT 1 &middot; GF 0 &middot; GS 0</div></div><div class="comment">Battoncino eredita la sonnolenza di famiglia e firma un pareggio da narcolessia.</div></div></div>
+    <div class="team-card"><div class="rank">7</div><div class="team-body"><div class="team-name-row"><div class="team-name">FS Atletico Sibilla 2015</div><div class="stats">PT 1 &middot; GF 0 &middot; GS 0</div></div><div class="comment">Scali urla cori allo stadio vuoto per 90 minuti di nulla cosmico e nebbia marcia.</div></div></div>
+    <div class="team-card zone-bottom"><div class="rank">8</div><div class="team-body"><div class="team-name-row"><div class="team-name">Metternich</div><div class="stats">PT 0 &middot; GF 3 &middot; GS 6</div></div><div class="comment">Il &laquo;Professore&raquo; Claudio incassa sei sberle dal coatto di Torpignattara. Crollo cattedratico.</div></div></div>
+    <div class="team-card zone-bottom"><div class="rank">9</div><div class="team-body"><div class="team-name-row"><div class="team-name">Ve Krukkio</div><div class="stats">PT 0 &middot; GF 1 &middot; GS 6</div></div><div class="comment">Andreino colleziona azzoppati e finisce stirato dal rullo compressore sovietico.</div></div></div>
+    <div class="team-card zone-bottom"><div class="rank">10</div><div class="team-body"><div class="team-name-row"><div class="team-name">Armada Magerada 1983</div><div class="stats">PT 0 &middot; GF 1 &middot; GS 3</div></div><div class="comment">Le fatture e i riti voodoo di Maledetto Stefano si ritorcono contro la sua stessa porta.</div></div></div>
+    <div class="team-card zone-bottom"><div class="rank">11</div><div class="team-body"><div class="team-name-row"><div class="team-name">Cacao Degradacao CF</div><div class="stats">PT 0 &middot; GF 0 &middot; GS 4</div></div><div class="comment">Angelo fluttua come un fantasma in campo: difesa colabrodo e attacco non pervenuto.</div></div></div>
+    <div class="team-card zone-bottom"><div class="rank">12</div><div class="team-body"><div class="team-name-row"><div class="team-name">Spagna toros coca y putas</div><div class="stats">PT 0 &middot; GF 0 &middot; GS 2</div></div><div class="comment">Fran affonda nel baratro psicologico dell'ipocondria tattica. Disagio allo stato puro.</div></div></div>
+  </div>
+
+  <div class="section-label">Le rubriche fisse</div>
+  <div class="rubrica-card">
+    <div class="kicker">Psicologia da spogliatoio</div>
+    <h3>Il Salotto dello Psicoterapeuta Fran Spagna</h3>
+    <p>Ha toccato il fondo del suo personale abisso nevrotico dopo il rovinoso 0-2 subito contro l'imperturbabile geriatria di Atletico Ernia. L'angoscia esistenzial-tattica del manager ha raggiunto picchi inesplorati nella chat di Lega: in preda a una crisi isterica da &laquo;Disagio Totale&raquo;, Fran ha dichiarato che i suoi attaccanti rifiutano di rincorrere il pallone perch&eacute; &laquo;pensano troppo a girare per ristoranti a Milano&raquo; anzich&eacute; concentrarsi sulla diagonale difensiva. Lo psicoterapeuta prescrive somministrazioni massicce di camomilla e due settimane di isolamento coatto lontano da qualsiasi tentazione enogastronomica lombarda.</p>
+  </div>
+  <div class="rubrica-card">
+    <div class="kicker">Bollettino medico</div>
+    <h3>La Clinica di Andreino</h3>
+    <p>Il bollettino medico firmato da Andrea Rovereto (Ve Krukkio) assomiglia sempre pi&ugrave; al registro ingressi del reparto di traumatologia d'urgenza. Non contento di aver incassato un umiliante 6-1 da Giamba nel Gulag del Dopolavoro Pyongyang, Andreino &egrave; stato sorpreso a presentare offerte d'asta d'emergenza per tesserare tre difensori attualmente ingessati dal bacino in gi&ugrave; e un attaccante munito di deambulatore in titanio. La Direzione consiglia ufficialmente alla societ&agrave; di sostituire lo staff atletico con una squadra di ortopedici e di allestire la panchina direttamente dentro un'ambulanza a motore acceso.</p>
+  </div>
+  <div class="rubrica-card">
+    <div class="kicker">Cronache di spogliatoio</div>
+    <h3>Versi e Bestemmie</h3>
+    <p>Di fronte al netto 3-1 rifilato ad Armada Magerada, il poeta fallito Davide Macerata (Pornorockets FC) ha pensato bene di celebrare il successo in chat appollaiandosi sul suo solito piedistallo di retorica stucchevole. Alle rimostranze di Stefano Chiara, intento a lanciare macumbe e iatture da vero stregone sconfitto, Davide ha risposto recitando a gran voce la solita perla aulica di facciata: &laquo;Che le ali della libert&agrave; non perdano mai le piume!&raquo;. Peccato che l'unica cosa a perdere le piume, in questa giornata, sia stata la dignit&agrave; tattica della retroguardia di Magerada, stritolata senza poesia tra i bulloni dei Pornorockets.</p>
+  </div>
+
+  <hr class="sep">
+  <div class="footer">
+    <span class="stars">&#9733; &#9733; &#9733;</span>
+    Edizione satirica non ufficiale<br>
+    Fonti sportive e rose Pistacoppi verificate al 15/09/2026
+  </div>
+
+</div>
+</body>
+</html>
